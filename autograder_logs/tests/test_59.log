@@ -1,0 +1,159 @@
+{
+    "testcase": {
+        "section": "B.3",
+        "description": "Tests if command history persists across shell restarts and if 'log purge' correctly clears it.",
+        "cmds": [
+            {
+                "expect_exit": false,
+                "cmd": "hop command1",
+                "sequential_outputs": [],
+                "nonsequential_outputs": [],
+                "ignore_output": true,
+                "cwd_after": null
+            },
+            {
+                "expect_exit": false,
+                "cmd": "hop command2",
+                "sequential_outputs": [],
+                "nonsequential_outputs": [],
+                "ignore_output": true,
+                "cwd_after": null
+            },
+            {
+                "expect_exit": false,
+                "reason": "Restarting shell to check for persistence"
+            },
+            {
+                "expect_exit": false,
+                "cmd": "log",
+                "sequential_outputs": [
+                    {
+                        "text": "hop command1",
+                        "is_re": false,
+                        "negative_match": false
+                    },
+                    {
+                        "text": "hop command2",
+                        "is_re": false,
+                        "negative_match": false
+                    }
+                ],
+                "nonsequential_outputs": [],
+                "ignore_output": false,
+                "cwd_after": null
+            },
+            {
+                "expect_exit": false,
+                "cmd": "log purge",
+                "sequential_outputs": [],
+                "nonsequential_outputs": [],
+                "ignore_output": false,
+                "cwd_after": null
+            },
+            {
+                "expect_exit": false,
+                "reason": "Restarting shell to check for persistence"
+            },
+            {
+                "expect_exit": false,
+                "cmd": "log",
+                "sequential_outputs": [],
+                "nonsequential_outputs": [],
+                "ignore_output": false,
+                "cwd_after": null
+            }
+        ],
+        "timeout": 2.0,
+        "strict_prompt": false,
+        "requires_test_folder": false
+    },
+    "events": [
+        {
+            "time": "2025-11-19T23:10:47.992865+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        },
+        {
+            "time": "2025-11-19T23:10:47.993121+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, cmd='hop command1', sequential_outputs=[], nonsequential_outputs=[], ignore_output=True, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-19T23:10:48.044340+05:30",
+            "type": "output",
+            "details": "No such directory!"
+        },
+        {
+            "time": "2025-11-19T23:10:48.044673+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        },
+        {
+            "time": "2025-11-19T23:10:48.044767+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, cmd='hop command2', sequential_outputs=[], nonsequential_outputs=[], ignore_output=True, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-19T23:10:48.095726+05:30",
+            "type": "output",
+            "details": "No such directory!"
+        },
+        {
+            "time": "2025-11-19T23:10:48.095964+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        },
+        {
+            "time": "2025-11-19T23:10:48.096064+05:30",
+            "type": "input",
+            "details": "StartShell(expect_exit=False, reason='Restarting shell to check for persistence')"
+        },
+        {
+            "time": "2025-11-19T23:10:50.117905+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        },
+        {
+            "time": "2025-11-19T23:10:50.118192+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, cmd='log', sequential_outputs=[Line(text='hop command1', is_re=False, negative_match=False), Line(text='hop command2', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-19T23:10:50.169363+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        },
+        {
+            "time": "2025-11-19T23:10:50.169576+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, cmd='log purge', sequential_outputs=[], nonsequential_outputs=[], ignore_output=False, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-19T23:10:50.220500+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        },
+        {
+            "time": "2025-11-19T23:10:50.220710+05:30",
+            "type": "input",
+            "details": "StartShell(expect_exit=False, reason='Restarting shell to check for persistence')"
+        },
+        {
+            "time": "2025-11-19T23:10:51.969693+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        },
+        {
+            "time": "2025-11-19T23:10:51.969978+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, cmd='log', sequential_outputs=[], nonsequential_outputs=[], ignore_output=False, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-19T23:10:52.022044+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        }
+    ],
+    "raw_log": "##### START RAW OUTPUT #####\n<osnuser@osntesting:~> hop command1\nNo such directory!\r\n<osnuser@osntesting:~> hop command2\nNo such directory!\r\n<osnuser@osntesting:~> ##### RESTARTED SHELL #####\n<osnuser@osntesting:~> log\n<osnuser@osntesting:~> log purge\n<osnuser@osntesting:~> ##### RESTARTED SHELL #####\n<osnuser@osntesting:~> log\n<osnuser@osntesting:~> ",
+    "py_log": "2025-11-19 23:10:46,542 - tester.017c2a07-a562-45d8-a1dd-f1129a8e0d50 - INFO - Spawned child:\n    <pexpect.pty_spawn.spawn object at 0x78f014e5b1d0>\n    command: /usr/bin/docker\n    args: [b'/usr/bin/docker', b'run', b'--name', b'tester_19705f5e0b2d4a2c90e2cde10554a9ab', b'-i', b'-t', b'--rm', b'--init', b'-h', b'osntesting', b'-v', b'/tmp/tmpkhp0qiql:/app', b'-w', b'/app', b'shell_tester:latest', b'/app/shell.out']\n    buffer (last 100 chars): ''\n    before (last 100 chars): ''\n    after: None\n    match: None\n    match_index: None\n    exitstatus: None\n    flag_eof: False\n    pid: 1229659\n    child_fd: 107\n    closed: False\n    timeout: 2.0\n    delimiter: <class 'pexpect.exceptions.EOF'>\n    logfile: <tester.FlexibleIO object at 0x78f014e2b700>\n    logfile_read: None\n    logfile_send: None\n    maxread: 2000\n    ignorecase: False\n    searchwindowsize: None\n    delaybeforesend: 0.05\n    delayafterclose: 0.1\n    delayafterterminate: 0.1\n2025-11-19 23:10:47,992 - tester.017c2a07-a562-45d8-a1dd-f1129a8e0d50 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:10:47.992865+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-19 23:10:47,993 - tester.017c2a07-a562-45d8-a1dd-f1129a8e0d50 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:10:47.993121+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, cmd='hop command1', sequential_outputs=[], nonsequential_outputs=[], ignore_output=True, cwd_after=None)\"\n    }\n2025-11-19 23:10:48,044 - tester.017c2a07-a562-45d8-a1dd-f1129a8e0d50 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:10:48.044340+05:30\",\n        \"type\": \"output\",\n        \"details\": \"No such directory!\"\n    }\n2025-11-19 23:10:48,044 - tester.017c2a07-a562-45d8-a1dd-f1129a8e0d50 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:10:48.044673+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-19 23:10:48,044 - tester.017c2a07-a562-45d8-a1dd-f1129a8e0d50 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:10:48.044767+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, cmd='hop command2', sequential_outputs=[], nonsequential_outputs=[], ignore_output=True, cwd_after=None)\"\n    }\n2025-11-19 23:10:48,095 - tester.017c2a07-a562-45d8-a1dd-f1129a8e0d50 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:10:48.095726+05:30\",\n        \"type\": \"output\",\n        \"details\": \"No such directory!\"\n    }\n2025-11-19 23:10:48,095 - tester.017c2a07-a562-45d8-a1dd-f1129a8e0d50 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:10:48.095964+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-19 23:10:48,096 - tester.017c2a07-a562-45d8-a1dd-f1129a8e0d50 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:10:48.096064+05:30\",\n        \"type\": \"input\",\n        \"details\": \"StartShell(expect_exit=False, reason='Restarting shell to check for persistence')\"\n    }\n2025-11-19 23:10:48,096 - tester.017c2a07-a562-45d8-a1dd-f1129a8e0d50 - INFO - Restarting shell\n2025-11-19 23:10:48,874 - tester.017c2a07-a562-45d8-a1dd-f1129a8e0d50 - DEBUG - Force removed container tester_19705f5e0b2d4a2c90e2cde10554a9ab\n2025-11-19 23:10:48,887 - tester.017c2a07-a562-45d8-a1dd-f1129a8e0d50 - INFO - Spawned child:\n    <pexpect.pty_spawn.spawn object at 0x78f0144fc770>\n    command: /usr/bin/docker\n    args: [b'/usr/bin/docker', b'run', b'--name', b'tester_a929dfee98f64a59998cf555be782c57', b'-i', b'-t', b'--rm', b'--init', b'-h', b'osntesting', b'-v', b'/tmp/tmpkhp0qiql:/app', b'-w', b'/app', b'shell_tester:latest', b'/app/shell.out']\n    buffer (last 100 chars): ''\n    before (last 100 chars): ''\n    after: None\n    match: None\n    match_index: None\n    exitstatus: None\n    flag_eof: False\n    pid: 1236319\n    child_fd: 106\n    closed: False\n    timeout: 2.0\n    delimiter: <class 'pexpect.exceptions.EOF'>\n    logfile: <tester.FlexibleIO object at 0x78f014e29c00>\n    logfile_read: None\n    logfile_send: None\n    maxread: 2000\n    ignorecase: False\n    searchwindowsize: None\n    delaybeforesend: 0.05\n    delayafterclose: 0.1\n    delayafterterminate: 0.1\n2025-11-19 23:10:50,118 - tester.017c2a07-a562-45d8-a1dd-f1129a8e0d50 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:10:50.117905+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-19 23:10:50,118 - tester.017c2a07-a562-45d8-a1dd-f1129a8e0d50 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:10:50.118192+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, cmd='log', sequential_outputs=[Line(text='hop command1', is_re=False, negative_match=False), Line(text='hop command2', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)\"\n    }\n2025-11-19 23:10:50,169 - tester.017c2a07-a562-45d8-a1dd-f1129a8e0d50 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:10:50.169363+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-19 23:10:50,169 - tester.017c2a07-a562-45d8-a1dd-f1129a8e0d50 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:10:50.169576+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, cmd='log purge', sequential_outputs=[], nonsequential_outputs=[], ignore_output=False, cwd_after=None)\"\n    }\n2025-11-19 23:10:50,220 - tester.017c2a07-a562-45d8-a1dd-f1129a8e0d50 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:10:50.220500+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-19 23:10:50,220 - tester.017c2a07-a562-45d8-a1dd-f1129a8e0d50 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:10:50.220710+05:30\",\n        \"type\": \"input\",\n        \"details\": \"StartShell(expect_exit=False, reason='Restarting shell to check for persistence')\"\n    }\n2025-11-19 23:10:50,220 - tester.017c2a07-a562-45d8-a1dd-f1129a8e0d50 - INFO - Restarting shell\n2025-11-19 23:10:50,765 - tester.017c2a07-a562-45d8-a1dd-f1129a8e0d50 - DEBUG - Force removed container tester_a929dfee98f64a59998cf555be782c57\n2025-11-19 23:10:50,772 - tester.017c2a07-a562-45d8-a1dd-f1129a8e0d50 - INFO - Spawned child:\n    <pexpect.pty_spawn.spawn object at 0x78f014e69490>\n    command: /usr/bin/docker\n    args: [b'/usr/bin/docker', b'run', b'--name', b'tester_57afda406c2e44c695f9db5df7c08823', b'-i', b'-t', b'--rm', b'--init', b'-h', b'osntesting', b'-v', b'/tmp/tmpkhp0qiql:/app', b'-w', b'/app', b'shell_tester:latest', b'/app/shell.out']\n    buffer (last 100 chars): ''\n    before (last 100 chars): ''\n    after: None\n    match: None\n    match_index: None\n    exitstatus: None\n    flag_eof: False\n    pid: 1241676\n    child_fd: 107\n    closed: False\n    timeout: 2.0\n    delimiter: <class 'pexpect.exceptions.EOF'>\n    logfile: <tester.FlexibleIO object at 0x78f014e2b400>\n    logfile_read: None\n    logfile_send: None\n    maxread: 2000\n    ignorecase: False\n    searchwindowsize: None\n    delaybeforesend: 0.05\n    delayafterclose: 0.1\n    delayafterterminate: 0.1\n2025-11-19 23:10:51,969 - tester.017c2a07-a562-45d8-a1dd-f1129a8e0d50 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:10:51.969693+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-19 23:10:51,970 - tester.017c2a07-a562-45d8-a1dd-f1129a8e0d50 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:10:51.969978+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, cmd='log', sequential_outputs=[], nonsequential_outputs=[], ignore_output=False, cwd_after=None)\"\n    }\n2025-11-19 23:10:52,022 - tester.017c2a07-a562-45d8-a1dd-f1129a8e0d50 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:10:52.022044+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-19 23:10:52,811 - tester.017c2a07-a562-45d8-a1dd-f1129a8e0d50 - INFO - Finished running testcase. Child info at exit:\n    <pexpect.pty_spawn.spawn object at 0x78f014e69490>\n    command: /usr/bin/docker\n    args: [b'/usr/bin/docker', b'run', b'--name', b'tester_57afda406c2e44c695f9db5df7c08823', b'-i', b'-t', b'--rm', b'--init', b'-h', b'osntesting', b'-v', b'/tmp/tmpkhp0qiql:/app', b'-w', b'/app', b'shell_tester:latest', b'/app/shell.out']\n    buffer (last 100 chars): ''\n    before (last 100 chars): ''\n    after: '<osnuser@osntesting:~> '\n    match: <re.Match object; span=(0, 23), match='<osnuser@osntesting:~> '>\n    match_index: 0\n    exitstatus: None\n    flag_eof: False\n    pid: 1241676\n    child_fd: -1\n    closed: True\n    timeout: 2.0\n    delimiter: <class 'pexpect.exceptions.EOF'>\n    logfile: <tester.FlexibleIO object at 0x78f014e2b400>\n    logfile_read: None\n    logfile_send: None\n    maxread: 2000\n    ignorecase: False\n    searchwindowsize: None\n    delaybeforesend: 0.05\n    delayafterclose: 0.1\n    delayafterterminate: 0.1\n2025-11-19 23:10:52,811 - tester.017c2a07-a562-45d8-a1dd-f1129a8e0d50 - INFO - Cleaned up temp_dir: /tmp/tmpkhp0qiql\n"
+}

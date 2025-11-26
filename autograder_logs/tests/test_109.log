@@ -1,0 +1,38 @@
+{
+    "testcase": {
+        "section": "E.1",
+        "description": "Checks if the activities command works correctly when no background processes are running.",
+        "cmds": [
+            {
+                "expect_exit": false,
+                "cmd": "activities",
+                "sequential_outputs": [],
+                "nonsequential_outputs": [],
+                "ignore_output": false,
+                "cwd_after": null
+            }
+        ],
+        "timeout": 2.0,
+        "strict_prompt": false,
+        "requires_test_folder": false
+    },
+    "events": [
+        {
+            "time": "2025-11-19T23:12:24.994120+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        },
+        {
+            "time": "2025-11-19T23:12:24.994690+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, cmd='activities', sequential_outputs=[], nonsequential_outputs=[], ignore_output=False, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-19T23:12:25.047080+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        }
+    ],
+    "raw_log": "##### START RAW OUTPUT #####\n<osnuser@osntesting:~> activities\n<osnuser@osntesting:~> ",
+    "py_log": "2025-11-19 23:12:24,406 - tester.017c2a07-a562-45d8-a1dd-f1129a8e0d50 - INFO - Spawned child:\n    <pexpect.pty_spawn.spawn object at 0x78f014ed42f0>\n    command: /usr/bin/docker\n    args: [b'/usr/bin/docker', b'run', b'--name', b'tester_5f460b3b440b4f268f15e15a26d30f7c', b'-i', b'-t', b'--rm', b'--init', b'-h', b'osntesting', b'-v', b'/tmp/tmpfn1a529p:/app', b'-w', b'/app', b'shell_tester:latest', b'/app/shell.out']\n    buffer (last 100 chars): ''\n    before (last 100 chars): ''\n    after: None\n    match: None\n    match_index: None\n    exitstatus: None\n    flag_eof: False\n    pid: 1501153\n    child_fd: 34\n    closed: False\n    timeout: 2.0\n    delimiter: <class 'pexpect.exceptions.EOF'>\n    logfile: <tester.FlexibleIO object at 0x78f014e2a200>\n    logfile_read: None\n    logfile_send: None\n    maxread: 2000\n    ignorecase: False\n    searchwindowsize: None\n    delaybeforesend: 0.05\n    delayafterclose: 0.1\n    delayafterterminate: 0.1\n2025-11-19 23:12:24,994 - tester.017c2a07-a562-45d8-a1dd-f1129a8e0d50 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:12:24.994120+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-19 23:12:24,994 - tester.017c2a07-a562-45d8-a1dd-f1129a8e0d50 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:12:24.994690+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, cmd='activities', sequential_outputs=[], nonsequential_outputs=[], ignore_output=False, cwd_after=None)\"\n    }\n2025-11-19 23:12:25,047 - tester.017c2a07-a562-45d8-a1dd-f1129a8e0d50 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-19T23:12:25.047080+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-19 23:12:25,801 - tester.017c2a07-a562-45d8-a1dd-f1129a8e0d50 - WARNING - Failed to remove container tester_5f460b3b440b4f268f15e15a26d30f7c: 409 Client Error for http+docker://localhost/v1.51/containers/d2ccf3cad6ec2ffc4d63c60e33d09072fc61b5bae5c693773b0a578ca823f6e1?v=False&link=False&force=True: Conflict (\"removal of container d2ccf3cad6ec2ffc4d63c60e33d09072fc61b5bae5c693773b0a578ca823f6e1 is already in progress\")\n2025-11-19 23:12:25,801 - tester.017c2a07-a562-45d8-a1dd-f1129a8e0d50 - INFO - Finished running testcase. Child info at exit:\n    <pexpect.pty_spawn.spawn object at 0x78f014ed42f0>\n    command: /usr/bin/docker\n    args: [b'/usr/bin/docker', b'run', b'--name', b'tester_5f460b3b440b4f268f15e15a26d30f7c', b'-i', b'-t', b'--rm', b'--init', b'-h', b'osntesting', b'-v', b'/tmp/tmpfn1a529p:/app', b'-w', b'/app', b'shell_tester:latest', b'/app/shell.out']\n    buffer (last 100 chars): ''\n    before (last 100 chars): ''\n    after: '<osnuser@osntesting:~> '\n    match: <re.Match object; span=(0, 23), match='<osnuser@osntesting:~> '>\n    match_index: 0\n    exitstatus: None\n    flag_eof: False\n    pid: 1501153\n    child_fd: -1\n    closed: True\n    timeout: 2.0\n    delimiter: <class 'pexpect.exceptions.EOF'>\n    logfile: <tester.FlexibleIO object at 0x78f014e2a200>\n    logfile_read: None\n    logfile_send: None\n    maxread: 2000\n    ignorecase: False\n    searchwindowsize: None\n    delaybeforesend: 0.05\n    delayafterclose: 0.1\n    delayafterterminate: 0.1\n2025-11-19 23:12:25,802 - tester.017c2a07-a562-45d8-a1dd-f1129a8e0d50 - INFO - Cleaned up temp_dir: /tmp/tmpfn1a529p\n"
+}
