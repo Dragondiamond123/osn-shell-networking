@@ -1,0 +1,112 @@
+{
+    "testcase": {
+        "section": "E.1",
+        "description": "Checks if activities correctly removes a process from its list after it has terminated.",
+        "cmds": [
+            {
+                "expect_exit": false,
+                "skip_prompt_check": false,
+                "cmd": "sleep 0.5 &",
+                "sequential_outputs": [],
+                "nonsequential_outputs": [
+                    {
+                        "text": "\\\\[1\\\\] \\\\d+",
+                        "is_re": true,
+                        "negative_match": false
+                    }
+                ],
+                "ignore_output": false,
+                "cwd_after": null
+            },
+            {
+                "expect_exit": false,
+                "skip_prompt_check": false,
+                "cmd": "sleep 0.5",
+                "sequential_outputs": [],
+                "nonsequential_outputs": [],
+                "ignore_output": true,
+                "cwd_after": null
+            },
+            {
+                "expect_exit": false,
+                "skip_prompt_check": false,
+                "cmd": "sleep 0.5",
+                "sequential_outputs": [],
+                "nonsequential_outputs": [],
+                "ignore_output": true,
+                "cwd_after": null
+            },
+            {
+                "expect_exit": false,
+                "skip_prompt_check": false,
+                "cmd": "activities",
+                "sequential_outputs": [],
+                "nonsequential_outputs": [],
+                "ignore_output": false,
+                "cwd_after": null
+            }
+        ],
+        "timeout": 3.0,
+        "strict_prompt": false,
+        "requires_test_folder": false
+    },
+    "events": [
+        {
+            "time": "2025-11-30T15:10:00.466759+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        },
+        {
+            "time": "2025-11-30T15:10:00.466963+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='sleep 0.5 &', sequential_outputs=[], nonsequential_outputs=[Line(text='\\\\\\\\[1\\\\\\\\] \\\\\\\\d+', is_re=True, negative_match=False)], ignore_output=False, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-30T15:10:00.519245+05:30",
+            "type": "output",
+            "details": "[1] 29"
+        },
+        {
+            "time": "2025-11-30T15:10:00.519823+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        },
+        {
+            "time": "2025-11-30T15:10:00.520130+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='sleep 0.5', sequential_outputs=[], nonsequential_outputs=[], ignore_output=True, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-30T15:10:01.020800+05:30",
+            "type": "output",
+            "details": "sleep 0.5 & with pid 29 exited normally"
+        },
+        {
+            "time": "2025-11-30T15:10:01.074687+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        },
+        {
+            "time": "2025-11-30T15:10:01.075280+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='sleep 0.5', sequential_outputs=[], nonsequential_outputs=[], ignore_output=True, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-30T15:10:01.629478+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        },
+        {
+            "time": "2025-11-30T15:10:01.629975+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='activities', sequential_outputs=[], nonsequential_outputs=[], ignore_output=False, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-30T15:10:01.682882+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        }
+    ],
+    "raw_log": "##### START RAW OUTPUT #####\n<osnuser@osntesting:~> sleep 0.5 &\n[1] 29\r\n<osnuser@osntesting:~> sleep 0.5\n\r\nsleep 0.5 & with pid 29 exited normally\r\n<osnuser@osntesting:~> sleep 0.5\n<osnuser@osntesting:~> activities\n<osnuser@osntesting:~> ",
+    "py_log": "2025-11-30 15:09:59,997 - tester.eb8b0655-c49f-456b-a2fc-ece34d35fc18 - INFO - Spawned child:\n    <pexpect.pty_spawn.spawn object at 0x70b05452f500>\n    command: /usr/bin/docker\n    args: [b'/usr/bin/docker', b'run', b'--name', b'tester_a7d9bd366f0b4cdda3c9650f811ee82b', b'-i', b'-t', b'--rm', b'--init', b'-h', b'osntesting', b'-v', b'/tmp/tmps1fturt_:/app', b'-w', b'/app', b'shell_tester:latest', b'/app/shell.out']\n    buffer (last 100 chars): ''\n    before (last 100 chars): ''\n    after: None\n    match: None\n    match_index: None\n    exitstatus: None\n    flag_eof: False\n    pid: 1005644\n    child_fd: 135\n    closed: False\n    timeout: 3.0\n    delimiter: <class 'pexpect.exceptions.EOF'>\n    logfile: <tester.FlexibleIO object at 0x70b054554700>\n    logfile_read: None\n    logfile_send: None\n    maxread: 2000\n    ignorecase: False\n    searchwindowsize: None\n    delaybeforesend: 0.05\n    delayafterclose: 0.1\n    delayafterterminate: 0.1\n2025-11-30 15:10:00,466 - tester.eb8b0655-c49f-456b-a2fc-ece34d35fc18 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:10:00.466759+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-30 15:10:00,466 - tester.eb8b0655-c49f-456b-a2fc-ece34d35fc18 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:10:00.466963+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='sleep 0.5 &', sequential_outputs=[], nonsequential_outputs=[Line(text='\\\\\\\\\\\\\\\\[1\\\\\\\\\\\\\\\\] \\\\\\\\\\\\\\\\d+', is_re=True, negative_match=False)], ignore_output=False, cwd_after=None)\"\n    }\n2025-11-30 15:10:00,519 - tester.eb8b0655-c49f-456b-a2fc-ece34d35fc18 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:10:00.519245+05:30\",\n        \"type\": \"output\",\n        \"details\": \"[1] 29\"\n    }\n2025-11-30 15:10:00,519 - tester.eb8b0655-c49f-456b-a2fc-ece34d35fc18 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:10:00.519823+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-30 15:10:00,520 - tester.eb8b0655-c49f-456b-a2fc-ece34d35fc18 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:10:00.520130+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='sleep 0.5', sequential_outputs=[], nonsequential_outputs=[], ignore_output=True, cwd_after=None)\"\n    }\n2025-11-30 15:10:01,020 - tester.eb8b0655-c49f-456b-a2fc-ece34d35fc18 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:10:01.020800+05:30\",\n        \"type\": \"output\",\n        \"details\": \"sleep 0.5 & with pid 29 exited normally\"\n    }\n2025-11-30 15:10:01,074 - tester.eb8b0655-c49f-456b-a2fc-ece34d35fc18 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:10:01.074687+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-30 15:10:01,075 - tester.eb8b0655-c49f-456b-a2fc-ece34d35fc18 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:10:01.075280+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='sleep 0.5', sequential_outputs=[], nonsequential_outputs=[], ignore_output=True, cwd_after=None)\"\n    }\n2025-11-30 15:10:01,629 - tester.eb8b0655-c49f-456b-a2fc-ece34d35fc18 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:10:01.629478+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-30 15:10:01,630 - tester.eb8b0655-c49f-456b-a2fc-ece34d35fc18 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:10:01.629975+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='activities', sequential_outputs=[], nonsequential_outputs=[], ignore_output=False, cwd_after=None)\"\n    }\n2025-11-30 15:10:01,683 - tester.eb8b0655-c49f-456b-a2fc-ece34d35fc18 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:10:01.682882+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-30 15:10:02,087 - tester.eb8b0655-c49f-456b-a2fc-ece34d35fc18 - INFO - Finished running testcase. Child info at exit:\n    <pexpect.pty_spawn.spawn object at 0x70b05452f500>\n    command: /usr/bin/docker\n    args: [b'/usr/bin/docker', b'run', b'--name', b'tester_a7d9bd366f0b4cdda3c9650f811ee82b', b'-i', b'-t', b'--rm', b'--init', b'-h', b'osntesting', b'-v', b'/tmp/tmps1fturt_:/app', b'-w', b'/app', b'shell_tester:latest', b'/app/shell.out']\n    buffer (last 100 chars): ''\n    before (last 100 chars): ''\n    after: '<osnuser@osntesting:~> '\n    match: <re.Match object; span=(0, 23), match='<osnuser@osntesting:~> '>\n    match_index: 0\n    exitstatus: 129\n    flag_eof: False\n    pid: 1005644\n    child_fd: -1\n    closed: True\n    timeout: 3.0\n    delimiter: <class 'pexpect.exceptions.EOF'>\n    logfile: <tester.FlexibleIO object at 0x70b054554700>\n    logfile_read: None\n    logfile_send: None\n    maxread: 2000\n    ignorecase: False\n    searchwindowsize: None\n    delaybeforesend: 0.05\n    delayafterclose: 0.1\n    delayafterterminate: 0.1\n2025-11-30 15:10:02,087 - tester.eb8b0655-c49f-456b-a2fc-ece34d35fc18 - INFO - Cleaned up temp_dir: /tmp/tmps1fturt_\n"
+}
